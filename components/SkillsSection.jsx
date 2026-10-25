@@ -34,6 +34,7 @@ const deviconMap = {
   "MongoDB Compass": "/assets/skills/mongodb_compass.png",
   "Vercel": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
   "Render": "/assets/skills/render.png",
+  "Chrome DevTools": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg",
   "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
   "Antigravity IDE": "/assets/skills/antigravity.png",
   "NumPy": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",

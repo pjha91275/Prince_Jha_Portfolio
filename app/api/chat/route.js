@@ -18,7 +18,7 @@ Here is Prince Jha's detailed profile:
   - Frontend: React.js, Next.js, Redux Toolkit, HTML, CSS, Tailwind CSS, Bootstrap
   - Backend: Node.js, Express.js, RESTful APIs, EJS
   - Databases: MongoDB, PostgreSQL, MySQL, Mongoose
-  - Tools & Platforms: Linux (Ubuntu), Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, VS Code, Antigravity IDE
+  - Tools & Platforms: Linux (Ubuntu), Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, Chrome DevTools, VS Code, Antigravity IDE
   - CS Fundamentals: Object-Oriented Programming (OOP), Data Structures & Algorithms (DSA), DBMS, Operating Systems, Computer Networks
   - Data Science Library: NumPy
 - Featured Projects:
@@ -29,7 +29,7 @@ Here is Prince Jha's detailed profile:
 - Activities & Achievements:
   - 120+ DSA problems solved across LeetCode, CodeChef, GeeksforGeeks, and CodeStudio.
   - 40+ GitHub repositories with 700+ commits.
-  - 15+ national-level hackathons participated. Advanced to finals in Odoo × SPIT Hackathon, Mumbai Hacks, IEEE Mega Project 8.0 (Top 8 Finalists), and InnovaHack Chapter 1 2026. Round 2 in Flipkart GRID 8.0.
+  - Participated in 15+ national-level hackathons, reaching the final rounds of Odoo × SPIT Hackathon, Mumbai Hacks, InnovaHack Chapter 1, Epoch 1.0 Hackathon and IEEE Mega Project 8.0 Hackathon . Also advanced to the second round of Flipkart GRID 8.0.
   - 3rd Rank in Code Contest (competitive programming contest organized by Enginow).
 - Contact:
   - Email: pjha91275@gmail.com
@@ -60,7 +60,7 @@ function localPortfolioResponse(msg) {
     return "Prince Jha's academics:\n\n- **BE Computer Engineering (3rd Year, 2024–2028)** at TCET, Mumbai University — CGPI: **9.25**\n- **XII (HSC, 2024)** — Thakur College of Science & Commerce | **78.83%**\n- **X (SSC, 2022)** — Himalaya High School | **78.80%**";
 
   if (/\b(skills|languages|technologies|frontend|backend|database|tools)\b/.test(m))
-    return "Prince Jha's technical skillset:\n\n- **Languages:** C++, Java, JavaScript, TypeScript, Python, C\n- **Frontend:** React.js, Next.js, Redux Toolkit, HTML, CSS, Tailwind CSS, Bootstrap\n- **Backend:** Node.js, Express.js, RESTful APIs, EJS\n- **Databases:** MongoDB, PostgreSQL, MySQL, Mongoose\n- **Tools:** Linux (Ubuntu), Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, VS Code, Antigravity IDE\n- **CS Fundamentals:** OOP, Data Structures & Algorithms, DBMS, OS, Computer Networks\n- **Data Science:** NumPy";
+    return "Prince Jha's technical skillset:\n\n- **Languages:** C++, Java, JavaScript, TypeScript, Python, C\n- **Frontend:** React.js, Next.js, Redux Toolkit, HTML, CSS, Tailwind CSS, Bootstrap\n- **Backend:** Node.js, Express.js, RESTful APIs, EJS\n- **Databases:** MongoDB, PostgreSQL, MySQL, Mongoose\n- **Tools:** Linux (Ubuntu), Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, Chrome DevTools, VS Code, Antigravity IDE\n- **CS Fundamentals:** OOP, Data Structures & Algorithms, DBMS, OS, Computer Networks\n- **Data Science:** NumPy";
 
   if (/\b(projects|work|build|develop)\b/.test(m))
     return "Prince has built:\n\n- **Quickzy** — Full-stack quick commerce platform with Leaflet geolocation & Razorpay payments\n- **SkillBridge** — Placement preparation platform with 100-point readiness engine & ATS resume analysis\n- **StudentSetu** — Student Development Passport platform with 5-role RBAC & institutional analytics\n- **InvestEase AI** — Financial wellness & micro-investment platform with auto-sweeps, portfolio simulator & Gemini AI spending coach\n\nAsk me about a specific project for details!";
@@ -78,7 +78,7 @@ function localPortfolioResponse(msg) {
     return "🎓 **StudentSetu** is a Student Development Passport Platform:\n- Centralized, evidence-based verification workflows with 5-role RBAC\n- Individual project contribution tracking and demonstrated skills\n- 18-model relational schema with Prisma & PostgreSQL\n- Dynamic institutional analytics and print-ready NAAC/NBA reports";
 
   if (/\b(achievements|dsa|hackathon|ieee|contest|competit)\b/.test(m))
-    return "Prince Jha's achievements:\n\n- **120+** DSA problems solved across LeetCode, CodeChef, GFG, and CodeStudio\n- **40+** GitHub repositories with **700+** commits\n- **15+** national hackathons participated (Top 8 Finalists at IEEE Mega Project 8.0, Finalist at Odoo × SPIT & Mumbai Hacks, Flipkart GRID 8.0 Round 2)\n- **3rd Rank** in Code Contest by Enginow";
+    return "Prince Jha's achievements:\n\n- **120+** DSA problems solved across LeetCode, CodeChef, GFG, and CodeStudio\n- **40+** GitHub repositories with **700+** commits\n- Participated in 15+ national-level hackathons, reaching the final rounds of Odoo × SPIT Hackathon, Mumbai Hacks, InnovaHack Chapter 1, Epoch 1.0 Hackathon and IEEE Mega Project 8.0 Hackathon .\n  Also advanced to the second round of Flipkart GRID 8.0.\n- **3rd Rank** in Code Contest by Enginow";
 
   if (/\b(contact|email|phone|linkedin|github|reach)\b/.test(m))
     return "Reach Prince Jha:\n\n- 📧 **pjha91275@gmail.com**\n- 📞 **+91-8356928772**\n- 🐙 [github.com/pjha91275](https://github.com/pjha91275)\n- 💼 [linkedin.com/in/prince-jha-dev](https://linkedin.com/in/prince-jha-dev)\n- 🌐 [princejha.vercel.app](https://princejha.vercel.app)";
