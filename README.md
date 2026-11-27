@@ -7,7 +7,7 @@ An AI-powered full-stack portfolio built with **React.js 19**, **Next.js 16**, *
 ## ✨ Features
 
 - **🌓 Stateful Theme Switcher**: Interactive light/dark mode switch button in the header navigation with seamless transition effects and theme state persistence via `localStorage`.
-- **🤖 Embedded AI Chatbot**: A floating chatbot widget powered by **Google Gemini API** (`gemini-2.0-flash` model) with streaming-style responses, Markdown rendering support (bold, code blocks, inline code, links, lists), persistent chat history, and a configurable system context about Prince Jha for intelligent, portfolio-aware answers.
+- **🤖 Embedded AI Chatbot**: A floating chatbot widget powered by **Google Gemini API** (`gemini-3.5-flash` model) with streaming-style responses, Markdown rendering support (bold, code blocks, inline code, links, lists), persistent chat history, and a configurable system context about Prince Jha for intelligent, portfolio-aware answers.
 - **🌌 Immersive Space Background**: A full-viewport HTML5 Canvas animation engine rendering a live starfield (130+ twinkling stars), orbiting planets with shadow rings, a spiraling galaxy cluster, a pulsating black hole with a gravitational lensing glow, and animated nebula-style space clouds — all running at 60fps via `requestAnimationFrame`.
 - **🎬 Scroll-Reveal Section Animations**: Custom `ScrollReveal` component using the `IntersectionObserver` API to trigger space-storm-inspired entrance animations — sections materialize with spiraling, converging motion as they enter the viewport and reset on scroll-away for repeatability.
 - **📊 Animated Achievement Counters**: Milestone statistics (120+ DSA Problems, 700+ GitHub Commits, 40+ Repositories, 15+ Hackathons) count up from 0 to their target values with a smooth ease-out cubic animation triggered precisely when the Achievements section enters the viewport.
@@ -29,7 +29,7 @@ An AI-powered full-stack portfolio built with **React.js 19**, **Next.js 16**, *
 - **Backend Runtime**: [Node.js](https://nodejs.org/) with **Next.js Serverless API Routes** (Express-style handler architecture)
 - **Programming Language**: [JavaScript (ES2024)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) (JSX + modern ES modules)
 - **Styling System**: [Tailwind CSS v4](https://tailwindcss.com/) combined with custom Vanilla CSS design tokens, CSS variables, keyframe animations, and glassmorphism layers
-- **AI Integration**: [Google Gemini API](https://ai.google.dev/) via [`@google/generative-ai`](https://www.npmjs.com/package/@google/generative-ai) SDK (`gemini-2.0-flash` model with chat sessions and system context injection)
+- **AI Integration**: [Google Gemini API](https://ai.google.dev/) via [`@google/generative-ai`](https://www.npmjs.com/package/@google/generative-ai) SDK (`gemini-3.5-flash` model with chat sessions and system context injection)
 - **Database**: [MongoDB](https://www.mongodb.com/) (contact form persistence with MongoDB Atlas cloud support)
 - **Object Modeling (ODM)**: [Mongoose v9](https://mongoosejs.com/) (schema definitions and cached connection pooling via `global.mongoose`)
 - **Icons**: [Lucide React](https://lucide.dev/) (fully tree-shakeable SVG icon library used across all sections)
@@ -60,7 +60,7 @@ graph TD
     NextApp -->|GET /api/status| StatusAPI["/api/status Health Check"]
 
     subgraph ServerlessBackend ["Next.js Serverless API Layer"]
-        ChatAPI -->|Gemini SDK| GeminiAI[Google Gemini API gemini-2.0-flash]
+        ChatAPI -->|Gemini SDK| GeminiAI[Google Gemini API gemini-3.5-flash]
         ContactAPI -->|Mongoose ODM| DB[(MongoDB Atlas)]
         StatusAPI -->|Ping| DB
     end
