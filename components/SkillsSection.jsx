@@ -1,5 +1,5 @@
 "use client";
-import { Binary, Layout, Server, Database, Wrench, BookOpen, BarChart2 } from "lucide-react";
+import { Binary, Layout, Server, Database, Wrench, BookOpen, BarChart2, Sparkles } from "lucide-react";
 import { portfolioData } from "@/lib/portfolioData";
 import ScrollReveal from "./ScrollReveal";
 
@@ -36,7 +36,9 @@ const deviconMap = {
   "Render": "/assets/skills/render.png",
   "Chrome DevTools": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg",
   "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+  "Google Antigravity": "/assets/skills/antigravity.png",
   "Antigravity IDE": "/assets/skills/antigravity.png",
+  "Gemini API": "/assets/skills/gemini.svg",
   "NumPy": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
   "Object-Oriented Programming": "/assets/skills/oop.png",
   "DSA": "/assets/skills/dsa.png",
@@ -59,6 +61,7 @@ export default function SkillsSection() {
       case "Wrench": return <Wrench size={20} />;
       case "BookOpen": return <BookOpen size={20} />;
       case "BarChart2": return <BarChart2 size={20} />;
+      case "Sparkles": return <Sparkles size={20} />;
       default: return <Binary size={20} />;
     }
   };
@@ -82,7 +85,7 @@ export default function SkillsSection() {
               {chips.map((chip) => {
                 const logoUrl = deviconMap[chip];
                 const invert = ["Express.js", "Vercel", "GitHub"].includes(chip);
-                const scaleUp = ["MongoDB Atlas", "MongoDB Compass", "Antigravity IDE", "Mongoose"].includes(chip);
+                const scaleUp = ["MongoDB Atlas", "MongoDB Compass", "Antigravity IDE", "Google Antigravity", "Gemini API", "Mongoose"].includes(chip);
                 const logoClasses = `skill-logo ${invert ? "logo-invert-dark" : ""} ${scaleUp ? "logo-scale-up" : ""}`;
                 return (
                   <span className="skill-chip" key={chip}>
