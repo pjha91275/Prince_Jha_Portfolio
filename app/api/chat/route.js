@@ -87,6 +87,43 @@ function localPortfolioResponse(msg) {
   return "🤖 *Local Fallback Mode Active*\n\nI can answer questions about Prince's **skills**, **education**, **projects** (Quickzy, SkillBridge, StudentSetu, InvestEase AI), **achievements**, and **contact details**. Try asking: *'Tell me about InvestEase AI'*.";
 }
 
+export const maxDuration = 25;
+
+// Primary low-latency model + automatic fallbacks for 503/429/404 spikes
+const GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3-flash-preview",
+  "gemini-3.8-flash",
+];
+const MODEL_TIMEOUT_MS = 4500;
+
+// ─── History Normalizer ───────────────────────────────────────────────────────
+// Gemini requires alternating user/model turns starting with a user message.
+function normalizeGeminiHistory(history = []) {
+  const normalized = [];
+  for (const item of history) {
+    if (!item?.text || !item.text.trim()) continue;
+    const role = item.role === "assistant" ? "model" : "user";
+    if (normalized.length === 0 && role === "model") continue;
+    const last = normalized[normalized.length - 1];
+    if (last && last.role === role) {
+      last.parts[0].text += `\n${item.text.trim()}`;
+    } else {
+      normalized.push({ role, parts: [{ text: item.text.trim() }] });
+    }
+  }
+  if (normalized.length > 0 && normalized[normalized.length - 1].role === "user") {
+    normalized.pop();
+  }
+  return normalized;
+}
+
+function isInvalidApiKeyError(error) {
+  const msg = (error?.message || "").toLowerCase();
+  return msg.includes("api_key_invalid") || msg.includes("api key not valid");
+}
+
 // ─── API Key Helper ───────────────────────────────────────────────────────────
 function getApiKey(request) {
   const headerKey = request.headers.get("x-api-key");
@@ -112,37 +149,41 @@ export async function POST(request) {
   const apiKey = getApiKey(request);
 
   if (apiKey) {
-    try {
-      const genAI = new GoogleGenerativeAI(apiKey);
-      const model = genAI.getGenerativeModel({
-        model: "gemini-3.5-flash",
-        systemInstruction: SYSTEM_INSTRUCTION,
-      });
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const geminiHistory = normalizeGeminiHistory(history);
+    let lastError = null;
 
-      // Map history to Gemini format
-      const geminiHistory = history
-        .filter((item) => item.text && item.text.trim())
-        .map((item) => ({
-          role: item.role === "assistant" ? "model" : "user",
-          parts: [{ text: item.text }],
-        }));
+    for (const modelName of GEMINI_MODELS) {
+      try {
+        const model = genAI.getGenerativeModel(
+          {
+            model: modelName,
+            systemInstruction: SYSTEM_INSTRUCTION,
+          },
+          { timeout: MODEL_TIMEOUT_MS }
+        );
 
-      const chat = model.startChat({ history: geminiHistory });
-      const result = await chat.sendMessage(message);
+        const chat = model.startChat({ history: geminiHistory });
+        const result = await chat.sendMessage(message);
 
-      return NextResponse.json({
-        response: result.response.text(),
-        source: "gemini-api",
-      });
-    } catch (error) {
-      console.error("Gemini API error:", error.message);
-      const fallback = localPortfolioResponse(message);
-      return NextResponse.json({
-        response: `*(Gemini API error — falling back to local reasoning)*\n\n${fallback}`,
-        source: "local-fallback",
-        error: error.message,
-      });
+        return NextResponse.json({
+          response: result.response.text(),
+          source: "gemini-api",
+          model: modelName,
+        });
+      } catch (error) {
+        lastError = error;
+        console.error(`Gemini API error (${modelName}):`, error.message);
+        if (isInvalidApiKeyError(error)) break;
+      }
     }
+
+    const fallback = localPortfolioResponse(message);
+    return NextResponse.json({
+      response: fallback,
+      source: "local-fallback",
+      error: lastError?.message || "Gemini API unavailable",
+    });
   } else {
     return NextResponse.json({
       response: localPortfolioResponse(message),
