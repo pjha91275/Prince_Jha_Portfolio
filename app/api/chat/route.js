@@ -18,10 +18,10 @@ Here is Prince Jha's detailed profile:
   - Frontend: React.js, Next.js, Redux Toolkit, HTML, CSS, Tailwind CSS, Bootstrap
   - Backend: Node.js, Express.js, RESTful APIs, EJS
   - Databases: MongoDB, PostgreSQL, MySQL, Mongoose
-  - Tools & Platforms: Linux (Ubuntu), Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, Chrome DevTools, VS Code
+  - Development Tools & Platforms: Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, Chrome DevTools, VS Code, Linux (Ubuntu)
   - CS Fundamentals: Object-Oriented Programming (OOP), Data Structures & Algorithms (DSA), DBMS, Operating Systems, Computer Networks
-  - Data Science Library: NumPy
-  - AI Tools: Google Antigravity, Gemini API
+  - Data Science: NumPy
+  - AI Tools & Technologies: Google Antigravity, GitHub Copilot, OpenAI Codex, Cursor, Google Gemini API
 - Featured Projects:
   1. Quickzy: Full-Stack Quick Commerce Platform built with Next.js, React.js, JavaScript, Tailwind CSS, Node.js, MongoDB, Mongoose, NextAuth.js, Razorpay, Leaflet + LocationIQ address pinning, and a 6-module role-based admin dashboard.
   2. SkillBridge: AI-Integrated Placement Preparation Platform built with Next.js, React.js, JavaScript, Tailwind CSS, Node.js, MongoDB, Mongoose, NextAuth.js, featuring a Gemini-powered chatbot, a 100-point readiness scoring engine, ATS resume analysis, company readiness evaluation, skill-gap assessments across 10 technical roles, career roadmaps, a 19-topic DSA tracker, and Recharts analytics.
@@ -61,7 +61,7 @@ function localPortfolioResponse(msg) {
     return "Prince Jha's academics:\n\n- **BE Computer Engineering (3rd Year, 2024–2028)** at TCET, Mumbai University — CGPI: **9.25**\n- **XII (HSC, 2024)** — Thakur College of Science & Commerce | **78.83%**\n- **X (SSC, 2022)** — Himalaya High School | **78.80%**";
 
   if (/\b(skills|languages|technologies|frontend|backend|database|tools|ai)\b/.test(m))
-    return "Prince Jha's technical skillset:\n\n- **Languages:** C++, Java, JavaScript, TypeScript, Python, C\n- **Frontend:** React.js, Next.js, Redux Toolkit, HTML, CSS, Tailwind CSS, Bootstrap\n- **Backend:** Node.js, Express.js, RESTful APIs, EJS\n- **Databases:** MongoDB, PostgreSQL, MySQL, Mongoose\n- **Tools & Platforms:** Linux (Ubuntu), Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, Chrome DevTools, VS Code\n- **AI Tools:** Google Antigravity, Gemini API\n- **CS Fundamentals:** OOP, Data Structures & Algorithms, DBMS, OS, Computer Networks\n- **Data Science:** NumPy";
+    return "Prince Jha's technical skillset:\n\n- **Languages:** C++, Java, JavaScript, TypeScript, Python, C\n- **Frontend:** React.js, Next.js, Redux Toolkit, HTML, CSS, Tailwind CSS, Bootstrap\n- **Backend:** Node.js, Express.js, RESTful APIs, EJS\n- **Databases:** MongoDB, PostgreSQL, MySQL, Mongoose\n- **Development Tools & Platforms:** Git, GitHub, Postman, MongoDB Atlas, MongoDB Compass, Vercel, Render, Chrome DevTools, VS Code, Linux (Ubuntu)\n- **AI Tools & Technologies:** Google Antigravity, GitHub Copilot, OpenAI Codex, Cursor, Google Gemini API\n- **CS Fundamentals:** OOP, Data Structures & Algorithms, DBMS, OS, Computer Networks\n- **Data Science:** NumPy";
 
   if (/\b(projects|work|build|develop)\b/.test(m))
     return "Prince has built:\n\n- **Quickzy** — Full-stack quick commerce platform with Leaflet geolocation & Razorpay payments\n- **SkillBridge** — AI-integrated placement preparation platform with Gemini-powered chatbot, 100-point readiness engine & ATS resume analysis\n- **StudentSetu** — Student Development Passport platform with 5-role RBAC & institutional analytics\n- **InvestEase AI** — Financial wellness & micro-investment platform with auto-sweeps, portfolio simulator & Gemini AI spending coach\n\nAsk me about a specific project for details!";

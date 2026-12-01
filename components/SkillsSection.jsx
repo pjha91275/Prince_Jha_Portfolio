@@ -38,6 +38,10 @@ const deviconMap = {
   "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
   "Google Antigravity": "/assets/skills/antigravity.png",
   "Antigravity IDE": "/assets/skills/antigravity.png",
+  "GitHub Copilot": "/assets/skills/copilot.svg",
+  "OpenAI Codex": "/assets/skills/openai.svg",
+  "Cursor": "/assets/skills/cursor.svg",
+  "Google Gemini API": "/assets/skills/gemini.svg",
   "Gemini API": "/assets/skills/gemini.svg",
   "NumPy": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
   "Object-Oriented Programming": "/assets/skills/oop.png",
@@ -85,7 +89,7 @@ export default function SkillsSection() {
               {chips.map((chip) => {
                 const logoUrl = deviconMap[chip];
                 const invert = ["Express.js", "Vercel", "GitHub"].includes(chip);
-                const scaleUp = ["MongoDB Atlas", "MongoDB Compass", "Antigravity IDE", "Google Antigravity", "Gemini API", "Mongoose"].includes(chip);
+                const scaleUp = ["MongoDB Atlas", "MongoDB Compass", "Antigravity IDE", "Google Antigravity", "Gemini API", "Google Gemini API", "Mongoose"].includes(chip);
                 const logoClasses = `skill-logo ${invert ? "logo-invert-dark" : ""} ${scaleUp ? "logo-scale-up" : ""}`;
                 return (
                   <span className="skill-chip" key={chip}>
